@@ -309,27 +309,28 @@ const SERVICES = [
     title: "Asesoramiento de Actas",
     text: "Actas del registro civil en papel y de iglesia, legalizadas para todo uso.",
     msg: "Hola! Quisiera consultar por un acta.",
+
   },
 ];
 
 const REVIEWS = [
   {
-    name: "Valentín González",
-    initial: "V",
+    name: "Martina Madueño Quintana",
+    initial: "M",
     bg: "bg-primary text-white",
-    text: "Excelente atención, rapidez y profesionalismo. Me ayudaron con todo el papelerío del auto sin complicaciones.",
+    text: "Estoy viviendo en España y necesitaba realizar unos tramites relacionados con mi residencia, entonces tuve la suerte de encontrar a este abogado que desde el primer momento me brindo una excelente atencion, me guío durante todo..."
   },
   {
-    name: "Analía Ruiz",
-    initial: "A",
+    name: "Norma Olmedo",
+    initial: "N",
     bg: "bg-secondary text-dark",
-    text: "Muy buena predisposición para explicar cada paso de la gestión. Los precios son súper justos para el servicio que brindan.",
+    text: "Excelente servicio. Soy de la provincia de cordoba y me gestionaron una partida de nacimiento super rápido, y a la semana ya la tenia conmigo. Jorge muy amable y predispuesto. Precio muy accesible. Recomiendo.",
   },
   {
-    name: "Cristian M.",
-    initial: "C",
+    name: "Natalia Di Piazza",
+    initial: "N",
     bg: "bg-dark text-white",
-    text: "Solucionaron un problema registral que venía arrastrando hace meses. Gestión impecable y comunicación constante.",
+    text: "Excelente servicio. Contacté a Gestiones Integrales Tucumán desde España para gestionar mi acta de matrimonio en Tucumán y el resultado no pudo ser mejor.  Jorge fue rápido, eficaz y profesional en todo momento.",
   },
 ];
 

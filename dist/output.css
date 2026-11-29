@@ -183,7 +183,7 @@ samp {
 }
 
 small {
-    font-size: 80%
+    font-size: 70%
 }
 
 sub,
@@ -1222,11 +1222,11 @@ video {
 }
 
 .font-sans {
-    font-family: "Inter", Arial, Helvetica, sans-serif
+    font-family: "Inter", Arial, Helvetica, sans-serif;
 }
 
 .text-2xl {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     line-height: 2rem
 }
 
@@ -1400,7 +1400,7 @@ video {
 }
 
 .text-secondary{
-    color: rgb(240, 182, 36);
+    color: rgba(217, 166, 36, 0.926);
 }
 
 .text-sky-500 {

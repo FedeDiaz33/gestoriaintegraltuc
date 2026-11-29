@@ -673,12 +673,41 @@ button:focus-visible {
   color: #64748b;
 }
 
-/* Animación para el botón flotante de WhatsApp */
-.whatsapp-float:hover {
-  transform: scale(1.1) rotate(5deg);
-  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.5);
+.whatsapp-float {
+  animation: whatsapp-pulse 4s ease-in-out infinite;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
+/* Al pasar el cursor: detiene el pulso continuo y aplica el efecto hover */
+.whatsapp-float:hover {
+  animation: none;
+  transform: scale(1.2) rotate(5deg);
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.55);
+}
+
+/* Animación continua suave (pulso/levitación cada 4 segundos) */
+@keyframes whatsapp-pulse {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.35);
+  }
+  15% {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 14px 28px -5px rgba(37, 211, 102, 0.55);
+  }
+  30% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* Respeta la preferencia de movimiento reducido del sistema */
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float {
+    animation: none;
+    transition: none;
+  }
+}
 /* ==========================================
    TIPOGRAFÍA · Inter + jerarquía responsive
    Clases propias (cargan después de output.css, sin !important).
@@ -703,7 +732,8 @@ body {
    hero  : text-[1.75rem] sm:text-4xl md:text-[2.5rem] lg:text-5xl
    title : text-2xl sm:text-3xl md:text-4xl
    sub   : text-lg  sm:text-xl  md:text-2xl
-   body  : text-sm  sm:text-base                                   */
+   body  : text-sm  sm:text-base              
+                        */
 .heading-hero,
 .heading-title,
 .heading-subtitle {
@@ -828,6 +858,7 @@ body {
 /* ==========================================
    RESPONSIVE / OVERFLOW
    ========================================== */
+
 html {
   -webkit-text-size-adjust: 100%;
 }
@@ -896,6 +927,7 @@ video {
    ========================================== */
 /* Nada puede ensanchar la página: body se propaga al viewport (html queda visible,
    así el header sticky sigue funcionando). */
+
 body {
   overflow-x: hidden;
 }
@@ -1369,3 +1401,4 @@ textarea.cf-input {
     min-width: 14rem;
   }
 }
+
