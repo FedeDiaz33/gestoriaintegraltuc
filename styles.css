@@ -100,7 +100,7 @@ button:focus-visible {
 .faq-answer {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s ease;
+  transition: grid-template-rows 0.2s ease;
 }
 
 .faq-item[data-open="true"] .faq-answer {
@@ -477,41 +477,265 @@ button:focus-visible {
    ========================================== */
 
 .footer {
-  background-color: #0b1320;
-  /* Color oscuro similar a tu diseño */
-  color: #94a3b8;
-  /* Móvil: padding inferior extra para que el botón flotante de WhatsApp no tape el copyright */
-  padding: 36px 20px 84px;
-  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #010028;
+  color: #ced0d1;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  border-top: 2px solid #eab30f;
 }
 
-.footer-container {
-  max-width: 1100px;
+/* Franja CTA Superior */
+.footer-cta-bar {
+  background-color: #262d37;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.196);
+  padding: 2rem 1.5rem;
+}
+
+.footer-cta-content {
+  max-width: 1200px;
   margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.3rem;
+}
+
+.footer-cta-text h4 {
+  color: #e2e2e2;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin: 0 0 0.35rem 0;
+}
+
+.footer-cta-text p {
+  color: #94a3b8;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.footer-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn-footer-primary {
+  background-color: #d4a30e;
+  color: #14171c;
+  font-weight: 700;
+  padding: 0.75rem 1.35rem;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.btn-footer-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-footer-secondary {
+  border: 1px solid #d4a30e;
+  color: #d4a30e;
+  font-weight: 600;
+  padding: 0.75rem 1.35rem;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-footer-secondary:hover {
+  background-color: #d4a30e;
+  color: #14171c;
+}
+
+/* Grid Principal 4 Columnas */
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 28px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+}
+
+.footer-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.footer-logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
+.footer-brand {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.footer-desc {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.footer-badge {
+  display: inline-block;
+  background-color: rgba(212, 163, 14, 0.12);
+  color: #d4a30e;
+  border: 1px solid rgba(212, 163, 14, 0.35);
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 500;
 }
 
 .footer-col h3 {
   color: #ffffff;
   font-size: 1.05rem;
-  margin-bottom: 14px;
+  font-weight: 700;
+  margin: 0 0 1.25rem 0;
+  position: relative;
+}
+
+.footer-links,
+.footer-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li,
+.footer-contact-list li {
+  margin-bottom: 0.65rem;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.footer-links a,
+.footer-contact-list a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover,
+.footer-contact-list a:hover {
+  color: #d4a30e;
+}
+
+/* Newsletter y Pagos */
+.footer-col p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.newsletter-form input {
+  padding: 0.7rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: #1c2128;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.newsletter-form input:focus {
+  outline: none;
+  border-color: #d4a30e;
+}
+
+.newsletter-form button {
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  border: none;
+  background-color: #d4a30e;
+  color: #14171c;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.newsletter-form button:hover {
+  opacity: 0.9;
+}
+
+.footer-payments {
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+
+.payment-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.payment-tags span {
+  background-color: rgba(255, 255, 255, 0.06);
+  padding: 0.25rem 0.55rem;
+  border-radius: 4px;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+}
+
+/* Barra Inferior */
+.footer-bottom {
+  background-color: #0e1014;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1.25rem 1.5rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.footer-bottom-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.footer-legal-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-legal-links a:hover {
+  color: #d4a30e;
+}
+
+.btn-back-top {
+  color: #d4a30e;
+  text-decoration: none;
   font-weight: 600;
 }
 
-.footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.footer-col p {
-  line-height: 1.6;
-  font-size: 0.875rem;
-}
 
 @media (min-width: 768px) {
   .footer {
