@@ -366,18 +366,18 @@ const NEWS = [
   },
   {
     tag: "Vencimientos",
-    title: "Recordatorio de VTV y patentes",
-    text: "Revisá los vencimientos de VTV y cédula verde con anticipación para evitar multas e infracciones.",
+    title: "Rentas Tucumán",
+    text: "Hasta el 30 podes abonar el año completo de patente con un 20% de descuento. Consultanos para calcular tu pago y evitar multas.",
   },
   {
     tag: "Novedad",
-    title: "Turnos online para Rentas Tucumán",
-    text: "Muchos trámites en Rentas ya se pueden iniciar con turno online. Te ayudamos a reservarlo y a preparar la documentación.",
+    title: "Transferencias Digitales",
+    text: "Conocé el nuevo sistema de transferencias digitales y cómo agiliza los trámites de automotores.",
   },
   {
     tag: "Tip",
-    title: "La documentación al día acelera todo",
-    text: "Tener DNI, cédula y comprobantes de pago vigentes es lo que más acorta los tiempos de cualquier gestión.",
+    title: "Asesorate con nosotros y evitá estafas",
+    text: "Antes de firmar cualquier documento, consultanos para verificar la validez de la operación y evitar inconvenientes.",
   },
 ];
 
