@@ -88,16 +88,45 @@ button:focus-visible {
   background: #f0bc55;
 }
 
+/* Base de la tarjeta operativa */
 .hero-card {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   max-width: 28rem;
   margin-inline: auto;
-  background: rgba(2, 6, 23, 0.78);
+  background: rgba(13, 9, 97, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-top: 3px solid #e0a639;
+  border-top: 3px solid #dfdfdd;
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.35);
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Destello dorado suave al pasar el mouse / activar */
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg,
+      transparent 20%,
+      rgba(57, 182, 224, 0.16) 50%,
+      transparent 80%);
+  transform: translateX(-125%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.hero-card .hero-icon {
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
 .hero-card-link {
+  position: relative;
   display: block;
   margin-top: 1.25rem;
   padding: 0.75rem 1rem;
@@ -107,9 +136,42 @@ button:focus-visible {
   font-size: 0.875rem;
   font-weight: 700;
   text-align: center;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
 .hero-card-link:hover {
+  background: #e0a639;
+  color: #111827;
+}
+
+/* Hover en PC, foco por teclado y toque en celular (.is-active) */
+.hero-card:hover,
+.hero-card:focus-within,
+.hero-card.is-active {
+  transform: translateY(-4px);
+  background: rgba(15, 23, 42, 0.94);
+  border-color: rgba(224, 166, 57, 0.75);
+  box-shadow:
+    0 18px 36px rgba(2, 6, 23, 0.55),
+    0 0 0 1px rgba(224, 166, 57, 0.22);
+}
+
+.hero-card:hover::before,
+.hero-card:focus-within::before,
+.hero-card.is-active::before {
+  transform: translateX(125%);
+}
+
+.hero-card:hover .hero-icon,
+.hero-card:focus-within .hero-icon,
+.hero-card.is-active .hero-icon {
+  color: #f3c463;
+  transform: scale(1.12);
+}
+
+.hero-card:hover .hero-card-link,
+.hero-card:focus-within .hero-card-link,
+.hero-card.is-active .hero-card-link {
   background: #e0a639;
   color: #111827;
 }
@@ -129,12 +191,66 @@ button:focus-visible {
 
 @media (min-width: 768px) {
   .hero-scrim {
-    background: linear-gradient(
-      90deg,
-      rgba(2, 6, 23, 0.72) 0%,
-      rgba(2, 6, 23, 0.45) 55%,
-      rgba(2, 6, 23, 0.62) 100%
-    );
+    background: linear-gradient(90deg,
+        rgba(2, 6, 23, 0.72) 0%,
+        rgba(2, 6, 23, 0.45) 55%,
+        rgba(2, 6, 23, 0.62) 100%);
+  }
+
+  .hero-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .hero-copy {
+    grid-column: span 7;
+    text-align: left;
+  }
+
+  .hero-lead {
+    margin-inline: 0;
+  }
+
+  .hero-chips {
+    justify-content: flex-start;
+  }
+
+  .hero-card {
+    grid-column: span 5;
+    max-width: none;
+  }
+}
+
+/* Respeto a usuarios con reducción de movimiento (siempre al final) */
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-card,
+  .hero-card::before,
+  .hero-card .hero-icon,
+  .hero-card-link {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (min-width: 480px) {
+  .hero-cta {
+    display: inline-flex;
+    width: auto;
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-chip {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-scrim {
+    background: linear-gradient(90deg,
+        rgba(2, 6, 23, 0.72) 0%,
+        rgba(2, 6, 23, 0.45) 55%,
+        rgba(2, 6, 23, 0.62) 100%);
   }
 
   .hero-grid {
@@ -602,15 +718,14 @@ button:focus-visible {
 }
 
 .hero-background {
-  background-image: linear-gradient(to right, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0.257) 90%),
-    url('Imagenes/portada.jpeg');
+  background-image: linear-gradient(to right, rgba(11, 31, 69, .95) 0%, rgba(11, 31, 69, .82) 50%, rgba(11, 31, 69, .3) 100%),
+    url('Imagenes/portada2.webp');
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
 }
 
 .hero-mensajeria {
-  background-image: linear-gradient(to right, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0.257) 90%),
+  background-image: linear-gradient(to right, rgba(11, 31, 69, .95) 0%, rgba(11, 31, 69, .82) 50%, rgba(11, 31, 69, .3) 100%),
     url('Imagenes/motocadete.jpeg');
   background-size: cover;
   background-position: center;
@@ -1777,3 +1892,36 @@ textarea.cf-input {
   }
 }
 
+ .banner-navidad-top {
+    background: linear-gradient(rgba(13, 9, 97, 0.898), rgba(13, 9, 97, 0.78));
+    color: #ffffff;
+    
+    text-align: center;
+    padding: 10px 16px;
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-bottom: 2px solid #c2c2c3; /* Detalle dorado festivo */
+  }
+  .banner-navidad-top p {
+    margin: 0;
+    line-height: 1.4;
+  }
+  .banner-navidad-top strong {
+    color: #f3d06b;
+  }
+  .aviso-horario {
+    opacity: 0.9;
+  }
+  @media (max-width: 600px) {
+    .banner-navidad-top {
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+    .icono-navidad {
+      display: none;
+    }
+  }
