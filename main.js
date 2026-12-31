@@ -505,6 +505,7 @@ const FAQ = [
 ];
 
 /* ============ 2. NAVEGACIÓN (SPA) ============ */
+/* ============ 2. NAVEGACIÓN (SPA) ============ */
 function setActiveNav(pageId) {
   document.querySelectorAll(".nav-link").forEach((link) => {
     const active = link.dataset.page === pageId;
@@ -521,6 +522,22 @@ function setActiveNav(pageId) {
     link.classList.toggle("bg-blue-50", active);
     link.classList.toggle("text-gray-600", !active);
   });
+}
+
+function setMobileMenu(open) {
+  const menu = document.getElementById("mobileMenu");
+  const btn = document.querySelector("[data-toggle-menu]");
+  if (!menu) return;
+  menu.classList.toggle("hidden", !open);
+  if (btn) {
+    btn.setAttribute("aria-expanded", String(Boolean(open)));
+    btn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  }
+}
+
+function toggleMobileMenu() {
+  const menu = document.getElementById("mobileMenu");
+  setMobileMenu(menu ? menu.classList.contains("hidden") : false);
 }
 
 function navigate(pageId, anchorId) {
@@ -544,43 +561,35 @@ function navigate(pageId, anchorId) {
   }
 }
 
-function setMobileMenu(open) {
-  const menu = document.getElementById("mobileMenu");
-  const btn = document.querySelector("[data-toggle-menu]");
-  if (!menu) return;
-  menu.classList.toggle("hidden", !open);
-  if (btn) {
-    btn.setAttribute("aria-expanded", String(open));
-    btn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-  }
-}
+// Exponer para el delegador y cualquier llamada externa
+window.navigate = navigate;
 
-function toggleMobileMenu() {
-  const menu = document.getElementById("mobileMenu");
-  setMobileMenu(menu ? menu.classList.contains("hidden") : false);
-}
+(() => {
+  if (window.__headerNavBound) return;
+  window.__headerNavBound = true;
 
-// Delegación de eventos: un solo listener en vez de onclick="" repetido en cada botón
-document.addEventListener("click", (e) => {
-  const navTarget = e.target.closest("[data-navigate]");
-  if (navTarget) {
-    const href = navTarget.getAttribute("href") || "";
-    const hash = href.startsWith("#") ? href.slice(1) : "";
-    // En enlaces <a> se evita el salto nativo al ancla (la sección puede estar oculta)
-    if (navTarget.tagName === "A") e.preventDefault();
-    const page = navTarget.dataset.navigate;
-    navigate(page, hash && hash !== page ? hash : undefined);
-    setMobileMenu(false);
-    return;
-  }
-  if (e.target.closest("[data-toggle-menu]")) {
-    toggleMobileMenu();
-  }
-});
+  document.addEventListener("click", (e) => {
+    const navTarget = e.target.closest("[data-navigate]");
+    if (navTarget) {
+      const href = navTarget.getAttribute("href") || "";
+      const hash = href.startsWith("#") ? href.slice(1) : "";
+      if (navTarget.tagName === "A") e.preventDefault();
 
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") setMobileMenu(false);
-});
+      const page = navTarget.dataset.navigate;
+      navigate(page, hash && hash !== page ? hash : undefined);
+      setMobileMenu(false);
+      return;
+    }
+
+    if (e.target.closest("[data-toggle-menu]")) {
+      toggleMobileMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMobileMenu(false);
+  });
+})();
 
 // Si se abre un enlace directo (index.html#partidas), muestra esa sección
 function initInitialRoute() {

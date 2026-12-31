@@ -16,6 +16,152 @@ button:focus-visible {
   border-radius: 4px;
 }
 
+/* ---------- Hero de inicio ---------- */
+.hero-scrim {
+  background: rgba(2, 6, 23, 0.58);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-copy {
+  text-align: center;
+}
+
+.hero-lead {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 9999px;
+  background: rgba(2, 6, 23, 0.7);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.hero-chip i,
+.hero-icon {
+  color: #e0a639;
+}
+
+.hero-icon {
+  width: 1.25rem;
+  margin-top: 0.2rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.hero-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  border-radius: 9999px;
+  background: #e0a639;
+  color: #111827;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.hero-cta:hover {
+  background: #f0bc55;
+}
+
+.hero-card {
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+  background: rgba(2, 6, 23, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-top: 3px solid #e0a639;
+}
+
+.hero-card-link {
+  display: block;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e0a639;
+  border-radius: 9999px;
+  color: #e0a639;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hero-card-link:hover {
+  background: #e0a639;
+  color: #111827;
+}
+
+@media (min-width: 480px) {
+  .hero-cta {
+    display: inline-flex;
+    width: auto;
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-chip {
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(2, 6, 23, 0.72) 0%,
+      rgba(2, 6, 23, 0.45) 55%,
+      rgba(2, 6, 23, 0.62) 100%
+    );
+  }
+
+  .hero-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .hero-copy {
+    grid-column: span 7;
+    text-align: left;
+  }
+
+  .hero-lead {
+    margin-inline: 0;
+  }
+
+  .hero-chips {
+    justify-content: flex-start;
+  }
+
+  .hero-card {
+    grid-column: span 5;
+    max-width: none;
+  }
+}
+
+
+
 /* Respeta preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -760,7 +906,7 @@ button:focus-visible {
 /* ==========================================
    ANIMACIONES EN ENLACES RÁPIDOS
    ========================================== */
-   
+
 .footer-links {
   list-style: none;
   padding: 0;
@@ -911,14 +1057,18 @@ button:focus-visible {
 
 /* Animación continua suave (pulso/levitación cada 4 segundos) */
 @keyframes whatsapp-pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0) scale(1);
     box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.35);
   }
+
   15% {
     transform: translateY(-6px) scale(1.04);
     box-shadow: 0 14px 28px -5px rgba(37, 211, 102, 0.55);
   }
+
   30% {
     transform: translateY(0) scale(1);
   }
@@ -932,6 +1082,7 @@ button:focus-visible {
     transition: none;
   }
 }
+
 /* ==========================================
    TIPOGRAFÍA · Inter + jerarquía responsive
    Clases propias (cargan después de output.css, sin !important).
@@ -1424,7 +1575,7 @@ textarea.cf-input {
   border-radius: 0.75rem;
 }
 
-.cf-details > summary {
+.cf-details>summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1437,17 +1588,17 @@ textarea.cf-input {
   list-style: none;
 }
 
-.cf-details > summary::-webkit-details-marker {
+.cf-details>summary::-webkit-details-marker {
   display: none;
 }
 
-.cf-details > summary::after {
+.cf-details>summary::after {
   content: "+";
   font-size: 1.25rem;
   line-height: 1;
 }
 
-.cf-details[open] > summary::after {
+.cf-details[open]>summary::after {
   content: "\2212";
 }
 

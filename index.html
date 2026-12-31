@@ -59,40 +59,43 @@
   <!-- Navbar -->
   <header class="bg-white shadow-md sticky top-0 z-50">
     <div class="container mx-auto px-4 sm:px-6 md:px-8 py-2 sm:py-3 flex justify-between items-center">
-      <button data-navigate="inicio" class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <button type="button" data-navigate="inicio" class="flex items-center gap-2 sm:gap-3 min-w-0">
         <img src="Imagenes/logo2.png" alt="Logo Gestoría Integral" class="w-10 h-10 sm:w-12 sm:h-12 shrink-0" />
         <span class="text-left">
-          <span class="block text-base sm:text-xl font-bold text-primary leading-tight whitespace-nowrap">Gestoria
-            Integral</span>
+          <span class="block text-base sm:text-xl font-bold text-primary leading-tight whitespace-nowrap">
+            Gestoria Integral
+          </span>
           <span
-            class="block text-[10px] sm:text-xs text-gray-500 font-semibold tracking-[0.2em] sm:tracking-widest uppercase">Tucumán</span>
+            class="block text-[10px] sm:text-xs text-gray-500 font-semibold tracking-[0.2em] sm:tracking-widest uppercase">
+            Tucumán
+          </span>
         </span>
       </button>
 
       <nav class="hidden md:flex gap-6 text-sm lg:text-base" aria-label="Principal">
-        <button data-navigate="inicio" data-page="inicio"
+        <button type="button" data-navigate="inicio" data-page="inicio"
           class="nav-link text-primary font-medium border-b-2 border-primary pb-1">
           Inicio
         </button>
-        <button data-navigate="mensajeria" data-page="mensajeria"
+        <button type="button" data-navigate="mensajeria" data-page="mensajeria"
           class="nav-link text-gray-600 hover:text-primary font-medium transition-colors border-b-2 border-transparent hover:border-primary pb-1">
           Mensajería
         </button>
-        <button data-navigate="nosotros" data-page="nosotros"
+        <button type="button" data-navigate="nosotros" data-page="nosotros"
           class="nav-link text-gray-600 hover:text-primary font-medium transition-colors border-b-2 border-transparent hover:border-primary pb-1">
           Nosotros
         </button>
-        <button data-navigate="partidas" data-page="partidas"
+        <button type="button" data-navigate="partidas" data-page="partidas"
           class="nav-link text-gray-600 hover:text-primary font-medium transition-colors border-b-2 border-transparent hover:border-primary pb-1">
           Partidas e Informes
         </button>
-        <button data-navigate="ventas" data-page="ventas"
+        <button type="button" data-navigate="ventas" data-page="ventas"
           class="nav-link text-gray-600 hover:text-primary font-medium transition-colors border-b-2 border-transparent hover:border-primary pb-1">
-          Compra & Ventas
+          Compra &amp; Ventas
         </button>
       </nav>
 
-      <button
+      <button type="button"
         class="md:hidden -mr-2 w-11 h-11 flex items-center justify-center rounded-lg text-xl text-primary hover:bg-gray-100 transition-colors"
         data-toggle-menu aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
@@ -100,115 +103,108 @@
     </div>
 
     <nav id="mobileMenu"
-      class="hidden bg-white border-t border-gray-100 md:hidden absolute w-full max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg"
+      class="hidden bg-white border-t border-gray-100 md:hidden absolute left-0 w-full max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg z-50"
       aria-label="Menú móvil">
-      <button data-navigate="inicio" data-page="inicio"
+      <button type="button" data-navigate="inicio" data-page="inicio"
         class="nav-link-m block w-full text-left px-5 py-3.5 text-base font-medium border-b border-gray-100 text-primary bg-blue-50 hover:bg-gray-50">
         Inicio
       </button>
-      <button data-navigate="mensajeria" data-page="mensajeria"
+      <button type="button" data-navigate="mensajeria" data-page="mensajeria"
         class="nav-link-m block w-full text-left px-5 py-3.5 text-base font-medium border-b border-gray-100 text-gray-600 hover:bg-gray-50 hover:text-primary">
         Mensajería
       </button>
-      <button data-navigate="nosotros" data-page="nosotros"
+      <button type="button" data-navigate="nosotros" data-page="nosotros"
         class="nav-link-m block w-full text-left px-5 py-3.5 text-base font-medium border-b border-gray-100 text-gray-600 hover:bg-gray-50 hover:text-primary">
         Nosotros
       </button>
-      <button data-navigate="partidas" data-page="partidas"
+      <button type="button" data-navigate="partidas" data-page="partidas"
         class="nav-link-m block w-full text-left px-5 py-3.5 text-base font-medium border-b border-gray-100 text-gray-600 hover:bg-gray-50 hover:text-primary">
         Partidas e Informes
       </button>
-      <button data-navigate="ventas" data-page="ventas"
+      <button type="button" data-navigate="ventas" data-page="ventas"
         class="nav-link-m block w-full text-left px-5 py-3.5 text-base font-medium border-b border-gray-100 text-gray-600 hover:bg-gray-50 hover:text-primary">
-        Compra & Ventas
+        Compra &amp; Ventas
       </button>
     </nav>
   </header>
 
   <main class="flex-grow w-full max-w-full overflow-x-hidden">
+
     <!-- ===== INICIO ===== -->
-    <section id="inicio" class="page-section animate-fade-in block w-full max-w-full overflow-x-hidden">
-      <!--Encabezado -->
-      <div class="bg-primary text-white py-10 md:py-16 lg:py-20 relative overflow-hidden">
+    <section id="inicio" class="page-section block w-full max-w-full overflow-x-hidden">
+      <!-- Hero -->
+      <!-- Hero -->
+      <section class="bg-primary text-white py-10 md:py-16 lg:py-20 relative overflow-hidden"
+        aria-labelledby="hero-titulo">
         <div class="absolute inset-0 hero-background" aria-hidden="true"></div>
-        <div
-          class="container mx-auto px-4 sm:px-6 md:px-8 relative z-10 text-center md:text-left grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-          <div>
-            <span
-              class="inline-flex items-center gap-1 bg-white/10 text-secondary text-xs font-bold uppercase tracking-widest px-3 py-1.5 mb-4 rounded-full">
-              <i class="fa-solid" aria-hidden="true"></i> Servicio principal
-            </span>
-            <h1 class="heading-hero mb-3 md:mb-4">
+        <div class="absolute inset-0 hero-scrim" aria-hidden="true"></div>
+
+        <div class="container mx-auto px-4 sm:px-6 md:px-8 relative z-10 hero-grid">
+          <!-- Columna principal -->
+          <div class="hero-copy">
+            <p
+              class="inline-flex items-center gap-2 bg-white/10 text-secondary text-xs font-bold px-3 py-1.5 mb-4 rounded-full">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              Gestoría en San Miguel de Tucumán
+            </p>
+
+            <h1 id="hero-titulo" class="heading-hero mb-3 md:mb-4">
               Soluciones ágiles para tus trámites
             </h1>
-            <!-- Áreas y servicios cubiertos -->
-            <div class="text-blue-400 mb-6 md:mb-8 space-y-2 max-w-2xl" aria-label="Áreas y servicios cubiertos">
-              <div class="flex flex-wrap items-center gap-2">
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-950/70 border border-white/30 px-3 py-1 text-xs sm:text-sm font-small text-white">
-                  <i class="fa-solid fa-file-lines text-[#e0a639]" aria-hidden="true"></i>
-                  Registro Civil
-                </span>
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-950/70 border border-white/30 px-3 py-1 text-xs sm:text-sm font-small text-white">
-                  <i class="fa-solid fa-car text-[#e0a639]" aria-hidden="true"></i>
-                  Automotor
-                </span>
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-950/70 border border-white/30 px-3 py-1 text-xs sm:text-sm font-small text-white">
-                  <i class="fa-solid fa-stamp text-[#e0a639]" aria-hidden="true"></i>
-                  Colegio de Escribanos
-                </span>
-              </div>
 
-              <div class="flex flex-wrap items-center gap-2">
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-950/70 border border-white/30 px-3 py-1 text-xs sm:text-sm font-small text-white">
-                  <i class="fa-solid fa-scale-balanced text-[#e0a639]" aria-hidden="true"></i>
-                  Poder Judicial
-                </span>
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-950/70 border border-white/30 px-3 py-1 text-xs sm:text-sm font-small text-white">
-                  <i class="fa-solid fa-graduation-cap text-[#e0a639]" aria-hidden="true"></i>
-                  Universidades
-                </span>
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-950/70 border border-white/30 px-3 py-1 text-xs sm:text-sm font-small text-white">
-                  <i class="fa-solid fa-building-columns text-[#e0a639]" aria-hidden="true"></i>
-                  Institutos Privados
-                </span>
-              </div>
+            <p class="hero-lead text-sm sm:text-base text-blue-100 mb-6">
+              Gestiones administrativas, registrales, notariales y judiciales, con mensajería de sobres y legajos.
+            </p>
 
-              <div class="flex flex-wrap items-center gap-2">
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-950/70 border border-white/30 px-3 py-1 text-xs sm:text-sm font-small text-white">
-                  <i class="fa-solid fa-globe text-[#e0a639]" aria-hidden="true"></i>
-                  Apostillas
-                </span>
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-950/70 border border-white/30 px-3 py-1 text-xs sm:text-sm font-small text-white">
-                  <i class="fa-solid fa-folder-open text-[#e0a639]" aria-hidden="true"></i>
-                  Armado de Legajos
-                </span>
-                <span
-                  class="inline-flex items-center gap-1.5 rounded-full bg-slate-950/70 border border-white/30 px-3 py-1 text-xs sm:text-sm font-small text-white">
-                  <i class="fa-solid fa-envelope-open-text text-[#e0a639]" aria-hidden="true"></i>
-                  Mensajería Judicial
-                </span>
-              </div>
-            </div>
-            <!-- Botón de WhatsApp -->
+            <ul class="hero-chips" aria-label="Áreas y servicios cubiertos">
+              <li class="hero-chip"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Registro Civil</li>
+              <li class="hero-chip"><i class="fa-solid fa-car" aria-hidden="true"></i> Automotor</li>
+              <li class="hero-chip"><i class="fa-solid fa-stamp" aria-hidden="true"></i> Colegio de Escribanos</li>
+              <li class="hero-chip"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Poder Judicial</li>
+              <li class="hero-chip"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Universidades</li>
+              <li class="hero-chip"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Institutos Privados
+              </li>
+              <li class="hero-chip"><i class="fa-solid fa-globe" aria-hidden="true"></i> Apostillas</li>
+              <li class="hero-chip"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Armado de Legajos</li>
+              <li class="hero-chip"><i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i> Mensajería
+                Judicial
+              </li>
+            </ul>
+
             <a href="https://wa.me/543814963423?text=Hola!%20Quisiera%20saber%20m%C3%A1s%20sobre%20un%20tramite"
-              target="_blank" rel="noopener noreferrer"
-              class="cf-submit inline-flex items-center justify-center gap-2 bg-secondary text-dark font-bold text-sm sm:text-base px-6 py-3 rounded-full shadow-xl hover:bg-yellow-600 transition-transform hover:scale-105">
-              Contactanos aquí
+              target="_blank" rel="noopener noreferrer" class="hero-cta">
+              Consultar por WhatsApp
               <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
             </a>
           </div>
 
-          <!-- Columna 2: Espacio limpio para editar -->
+          <!-- Panel operativo -->
+          <aside class="hero-card rounded-2xl p-5 sm:p-6" aria-labelledby="hero-panel-titulo">
+            <h2 id="hero-panel-titulo" class="text-lg font-semibold mb-4">Cómo trabajamos</h2>
+
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-location-dot hero-icon" aria-hidden="true"></i>
+                <p class="text-sm"><strong class="font-semibold">Cobertura:</strong> San Miguel de Tucumán y toda la
+                  provincia.</p>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-truck-fast hero-icon" aria-hidden="true"></i>
+                <p class="text-sm"><strong class="font-semibold">Envíos:</strong> a todo el país y al exterior.</p>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-clock hero-icon" aria-hidden="true"></i>
+                <p class="text-sm"><strong class="font-semibold">Atención:</strong> lunes a viernes, de 8 a 14 y de 18 a
+                  20 h.</p>
+              </li>
+            </ul>
+
+            <a href="#mensajeria" data-navigate="mensajeria" class="hero-card-link">
+              Cotizar mensajería
+            </a>
+          </aside>
         </div>
-      </div>
+      </section>
 
       <!-- Servicios (renderizado por JS desde main.js) -->
       <div class="container mx-auto px-4 sm:px-6 md:px-8 py-10 md:py-16">
@@ -336,6 +332,8 @@
           <div id="socialsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 max-w-4xl mx-auto"></div>
         </div>
       </div>
+
+
     </section>
 
     <!-- ===== NOSOTROS ===== -->
@@ -1283,7 +1281,7 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <!-- Franja Superior: Llamado a la acción -->
     <div class="footer-cta-bar">
