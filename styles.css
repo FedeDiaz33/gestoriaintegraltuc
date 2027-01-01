@@ -1892,36 +1892,67 @@ textarea.cf-input {
   }
 }
 
- .banner-navidad-top {
-    background: linear-gradient(rgba(13, 9, 97, 0.898), rgba(13, 9, 97, 0.78));
-    color: #ffffff;
-    
-    text-align: center;
-    padding: 10px 16px;
-    font-family: "Inter", Arial, Helvetica, sans-serif;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border-bottom: 2px solid #c2c2c3; /* Detalle dorado festivo */
+.banner-navidad-top {
+  background: linear-gradient(
+    120deg,
+    rgba(154, 35, 26, 0.92),
+    rgba(19, 154, 26, 0.85),
+    rgba(30, 58, 95, 0.92),
+    rgba(154, 35, 26, 0.92)
+  );
+  background-size: 300% 300%;
+  animation: moverGradienteBanner 10s ease-in-out infinite;
+  color: #ffffff;
+  text-align: center;
+  padding: 10px 16px;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-bottom: 2px solid #e0a639; /* Dorado alineado con tu marca */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.banner-navidad-top p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.banner-navidad-top strong {
+  color: #f3d06b;
+}
+
+.aviso-horario {
+  opacity: 0.95;
+}
+
+@keyframes moverGradienteBanner {
+  0% {
+    background-position: 0% 50%;
   }
-  .banner-navidad-top p {
-    margin: 0;
-    line-height: 1.4;
+  50% {
+    background-position: 100% 50%;
   }
-  .banner-navidad-top strong {
-    color: #f3d06b;
+  100% {
+    background-position: 0% 50%;
   }
-  .aviso-horario {
-    opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-navidad-top {
+    animation: none;
+    background-size: 100% 100%;
   }
-  @media (max-width: 600px) {
-    .banner-navidad-top {
-      font-size: 13px;
-      padding: 8px 12px;
-    }
-    .icono-navidad {
-      display: none;
-    }
+}
+
+@media (max-width: 600px) {
+  .banner-navidad-top {
+    font-size: 13px;
+    padding: 8px 12px;
   }
+  .icono-navidad {
+    display: none;
+  }
+}
